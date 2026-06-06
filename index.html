@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matias Olivera | Venta de Terrenos en Cañuelas</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Swiper CSS (Librería para el carrusel) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --primary: #2e7d32; 
+            --primary-dark: #1b5e20;
+            --dark: #1f2937;
+            --light: #ffffff;
+            --gray: #f3f4f6;
+            --text: #4b5563;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; color: var(--text); line-height: 1.6; background: var(--gray); }
+
+        .container { width: 90%; max-width: 1200px; margin: auto; }
+        section { padding: 80px 0; }
+        h1, h2, h3 { color: var(--dark); }
+
+        .btn {
+            display: inline-block; background: var(--primary); color: white;
+            padding: 12px 24px; text-decoration: none; border-radius: 8px;
+            transition: .3s; font-weight: 600; text-align: center; border: none; cursor: pointer; width: 100%;
+        }
+        .btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-whatsapp { background: #25D366; color: white; }
+        .btn-whatsapp:hover { background: #128C7E; color: white; }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1920') center/cover;
+            height: 80vh; display: flex; align-items: center; text-align: center; color: white;
+        }
+        .hero h1 { color: white; font-size: 3.5rem; margin-bottom: 15px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; }
+
+        /* CARRUSEL DE BARRIOS (SWIPER) */
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 10px; }
+        .section-subtitle { text-align: center; margin-bottom: 40px; font-size: 1.1rem; }
+
+        .swiper-principal { width: 100%; padding-bottom: 50px; }
+        .swiper-slide { height: auto; }
+        
+        .card {
+            background: white; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); height: 100%;
+            display: flex; flex-direction: column; position: relative;
+        }
+        
+        /* Estilos para el carrusel interno de imágenes y logos */
+        .card-header { position: relative; height: 250px; }
+        .inner-swiper { width: 100%; height: 100%; }
+        .inner-swiper .swiper-slide img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .logo-barrio {
+            position: absolute; bottom: -25px; right: 20px; width: 70px; height: 70px;
+            border-radius: 50%; border: 4px solid white; object-fit: cover;
+            z-index: 10; background: white; box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .card-content { padding: 35px 25px 25px 25px; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-content h3 { font-size: 1.5rem; margin-bottom: 5px; }
+        .location-badge { display: inline-block; background: #e5e7eb; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 15px; width: fit-content; }
+        .card-content p { font-size: 0.95rem; flex-grow: 1; margin-bottom: 20px; text-align: justify; }
+        .price-tag { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 15px; border-top: 1px solid #eee; padding-top: 15px; }
+
+        /* Paginación Swiper Interno */
+        .inner-pagination .swiper-pagination-bullet { background: white; opacity: 0.7; }
+        .inner-pagination .swiper-pagination-bullet-active { background: var(--primary); opacity: 1; }
+
+        /* BOTÓN FLOTANTE */
+        .whatsapp-float {
+            position: fixed; right: 20px; bottom: 20px; width: 60px; height: 60px;
+            border-radius: 50%; background: #25D366; color: white; display: flex;
+            justify-content: center; align-items: center; font-size: 32px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); z-index: 999; text-decoration: none; transition: .3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        /* FOOTER */
+        footer { background: var(--dark); color: white; padding: 40px 0; text-align: center; }
+
+        @media(max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <h1>Matias Olivera</h1>
+            <p>Venta de Terrenos Exclusivos en el Partido de Cañuelas y Uribelarrea</p>
+            <a class="btn btn-whatsapp" style="width: auto;" href="https://wa.me/549222615541628?text=Hola%20Matias,%20estoy%20interesado%20en%20los%20terrenos" target="_blank">
+                <i class="fab fa-whatsapp"></i> Contactar ahora
+            </a>
+        </div>
+    </section>
+
+    <!-- LOTES Y BARRIOS (CARRUSEL PRINCIPAL) -->
+    <section id="lotes">
+        <div class="container">
+            <h2 class="section-title">Nuestros Barrios</h2>
+            <p class="section-subtitle">Oportunidades únicas de inversión y vivienda con excelente financiación.</p>
+
+            <div class="swiper swiper-principal">
+                <div class="swiper-wrapper">
+
+                    <!-- BARRIO 1: EL ZORZAL -->
+                    <div class="swiper-slide">
+                        <div class="card">
+                            <div class="card-header">
+                                <!-- Mini Carrusel de Imágenes del Zorzal con las 10 fotos -->
+                                <div class="swiper inner-swiper">
+                                    <div class="swiper-wrapper">
+                                        <div class="swiper-slide"><img src="Zorzal 01.jpeg" alt="Zorzal 1"></div>
+                                        <div class="swiper-slide"><img src="Zorzal 02.jpeg" alt="Zorzal 2"></div>
+                                        <div class="swiper-slide"><img src="zorzal 03.jpeg" alt="Zorzal 3"></div>
+                                        <div class="swiper-slide"><img src="zorzal 04.jpeg" alt="Zorzal 4"></div>
+                                        <div class="swiper-slide"><img src="zorzal 05.jpeg" alt="Zorzal 5"></div>
+                                        <div class="swiper-slide"><img src="zorzal 06.jpeg" alt="Zorzal 6"></div>
+                                        <div class="swiper-slide"><img src="zorzal 07.jpeg" alt="Zorzal 7"></div>
+                                        <div class="swiper-slide"><img src="zorzal 08.jpeg" alt="Zorzal 8"></div>
+                                        <div class="swiper-slide"><img src="zorzal 09.jpeg" alt="Zorzal 9"></div>
+                                        <div class="swiper-slide"><img src="zorzal 10.jpeg" alt="Zorzal 10"></div>
+                                    </div>
+                                    <div class="swiper-pagination inner-pagination"></div>
+                                </div>
+                                <!-- Logo del Barrio -->
+                                <img src="Logo Zorzal.jpeg" alt="Logo El Zorzal" class="logo-barrio">
+                            </div>
+
+                            <div class="card-content">
+                                <h3>El Zorzal</h3>
+                                <span class="location-badge"><i class="fas fa-map-marker-alt"></i> Cañuelas</span>
+                                <p>Barrio abierto cerca del centro con acceso por Cno. Panelo, calle Allende o Ruta 205. Cuenta con calles empedradas e iluminación LED. Lotes desde 450 m2 con posesión inmediata. ¡Últimos lotes de preventa!</p>
+                                <div class="price-tag">
+                                    Contado: U$S 13.000<br>
+                                    Financiado: U$S 16.000 (Anticipo + 20 cuotas)
+                                </div>
+                                <a class="btn btn-whatsapp" href="https://wa.me/549222615541628?text=Hola%20Matias,%20quiero%20info%20sobre%20El%20Zorzal" target="_blank">Consultar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BARRIO 2: LAS MARGARITAS -->
+                    <div class="swiper-slide">
+                        <div class="card">
+                            <div class="card-header">
+                                <!-- Mini Carrusel de Imágenes de Las Margaritas -->
+                                <div class="swiper inner-swiper">
+                                    <div class="swiper-wrapper">
+                                        <div class="swiper-slide"><img src="Margaritas 01.jpeg" alt="Las Margaritas 1"></div>
+                                        <div class="swiper-slide"><img src="Margaritas 02.jpeg" alt="Las Margaritas 2"></div>
+                                        <div class="swiper-slide"><img src="Margaritas 03.jpeg" alt="Las Margaritas 3"></div>
+                                        <div class="swiper-slide"><img src="Margaritas 04.jpeg" alt="Las Margaritas 4"></div>
+                                        <div class="swiper-slide"><img src="Margaritas 05.jpeg" alt="Las Margaritas 5"></div>
+                                        <div class="swiper-slide"><img src="Margaritas 06.jpeg" alt="Las Margaritas 6"></div>
+                                        <div class="swiper-slide"><img src="Margaritas 07.jpeg" alt="Las Margaritas 7"></div>
+                                        <div class="swiper-slide"><img src="Margaritas 08.jpeg" alt="Las Margaritas 8"></div>
+                                        <div class="swiper-slide"><img src="Margaritas 09.jpeg" alt="Las Margaritas 9"></div>
+                                        <div class="swiper-slide"><img src="Margaritas 10.jpeg" alt="Las Margaritas 10"></div>
+
+                                    </div>
+                                    <div class="swiper-pagination inner-pagination"></div>
+                                </div>
+                                <!-- Logo del Barrio -->
+                                <img src="Margaritas Logo.png" alt="Logo Las Margaritas" class="logo-barrio">
+                            </div>
+
+                            <div class="card-content">
+                                <h3>Las Margaritas</h3>
+                                <span class="location-badge"><i class="fas fa-map-marker-alt"></i> Cañuelas (Ruta 3 y 6)</span>
+                                <p>Lotes de 800 m2 en barrio cerrado sin expensas. Ingreso con credencial y barrera electrónica. Perímetro tejido (1.80m) y garita de seguridad. Frente al acceso de McDonald's. Se toman vehículos.</p>
+                                <div class="price-tag">
+                                    Valor: U$S 30.000<br>
+                                    Mitad al boleto con posesión inmediata y cuotas.
+                                </div>
+                                <a class="btn btn-whatsapp" href="https://wa.me/549222615541628?text=Hola%20Matias,%20quiero%20info%20sobre%20Las%20Margaritas" target="_blank">Consultar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BARRIO 3: LOS ARRABALES -->
+                    <div class="swiper-slide">
+                        <div class="card">
+                            <div class="card-header">
+                                <!-- Mini Carrusel de Imágenes de Los Arrabales -->
+                                <div class="swiper inner-swiper">
+                                    <div class="swiper-wrapper">
+                                        <div class="swiper-slide"><img src="Los Arrabales 01.jpeg" alt="Los Arrabales 1"></div>
+                                        <div class="swiper-slide"><img src="Los Arrabales 02.jpeg" alt="Los Arrabales 2"></div>
+                                        <div class="swiper-slide"><img src="Los Arrabales 03.jpeg" alt="Los Arrabales 3"></div>
+                                        <div class="swiper-slide"><img src="Los Arrabales 04.jpeg" alt="Los Arrabales 4"></div>
+                                        <div class="swiper-slide"><img src="Los Arrabales 05.jpeg" alt="Los Arrabales 5"></div>
+                                        <div class="swiper-slide"><img src="Los Arrabales 06.jpeg" alt="Los Arrabales 6"></div>
+                                        <div class="swiper-slide"><img src="Los Arrabales 07.jpeg" alt="Los Arrabales 7"></div>
+                                        <div class="swiper-slide"><img src="Los Arrabales 08.jpeg" alt="Los Arrabales 8"></div>
+                                        <div class="swiper-slide"><img src="Los Arrabales 09.jpeg" alt="Los Arrabales 9"></div>
+                                        <div class="swiper-slide"><img src="Los Arrabales 10.jpeg" alt="Los Arrabales 10"></div>
+                                    </div>
+                                    <div class="swiper-pagination inner-pagination"></div>
+                                </div>
+                                <!-- Logo del Barrio -->
+                                <img src="Los arrabales - Logo.jpg" alt="Logo Los Arrabales" class="logo-barrio">
+                            </div>
+
+                            <div class="card-content">
+                                <h3>Los Arrabales</h3>
+                                <span class="location-badge"><i class="fas fa-map-marker-alt"></i> Cañuelas</span>
+                                <p>A pocas cuadras del centro, con escuelas cerca. Lotes residenciales de 10x25 y 11x25 sobre una de las calles más transitadas. Tomamos vehículos y ofrecemos una excelente financiación a tu medida.</p>
+                                <div class="price-tag">
+                                    Contado: U$S 15.000<br>
+                                    Anticipo U$S 8.500 + 36 cuotas de U$S 265
+                                </div>
+                                <a class="btn btn-whatsapp" href="https://wa.me/549222615541628?text=Hola%20Matias,%20quiero%20info%20sobre%20Los%20Arrabales" target="_blank">Consultar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BARRIO 4: LOS ALAMOS -->
+                    <div class="swiper-slide">
+                        <div class="card">
+                            <div class="card-header">
+                                <img src="https://images.unsplash.com/photo-1444858291040-58f756a3bdd6?q=80&w=800" alt="Barrio Los Alamos" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div class="card-content">
+                                <h3>Los Álamos</h3>
+                                <span class="location-badge"><i class="fas fa-map-marker-alt"></i> Cañuelas</span>
+                                <p>Excelente oportunidad de inversión en uno de los barrios con mayor proyección de la zona. <i>(Puedes agregar más información aquí)</i>.</p>
+                                <div class="price-tag">Consultar financiación</div>
+                                <a class="btn btn-whatsapp" href="https://wa.me/549222615541628?text=Hola%20Matias,%20quiero%20info%20sobre%20Los%20Alamos" target="_blank">Consultar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BARRIO 5: DON NEMESIO -->
+                    <div class="swiper-slide">
+                        <div class="card">
+                            <div class="card-header">
+                                <img src="https://images.unsplash.com/photo-1464047736614-af63643285bf?q=80&w=800" alt="Barrio Don Nemesio" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div class="card-content">
+                                <h3>Don Nemesio</h3>
+                                <span class="location-badge"><i class="fas fa-map-marker-alt"></i> Uribelarrea</span>
+                                <p>Viví la tranquilidad y la naturaleza en el polo turístico y gastronómico de Uribelarrea. <i>(Puedes agregar más información aquí)</i>.</p>
+                                <div class="price-tag">Consultar valores</div>
+                                <a class="btn btn-whatsapp" href="https://wa.me/549222615541628?text=Hola%20Matias,%20quiero%20info%20sobre%20Don%20Nemesio" target="_blank">Consultar</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- Paginación del carrusel principal -->
+                <div class="swiper-pagination principal-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <h3>Matias Olivera</h3>
+            <p>Venta de Terrenos | Partido de Cañuelas</p>
+            <p><i class="fas fa-phone"></i> 02226-15-541628</p>
+            <br>
+            <p>© 2026 Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- BOTON FLOTANTE WHATSAPP -->
+    <a class="whatsapp-float" href="https://wa.me/549222615541628?text=Hola%20Matias,%20vi%20tu%20página%20y%20me%20interesa%20un%20terreno" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+    <!-- Inicialización de los Carruseles -->
+    <script>
+        // Inicializa el Carrusel Principal (Los Barrios)
+        var swiperPrincipal = new Swiper(".swiper-principal", {
+            slidesPerView: 1, 
+            spaceBetween: 30,
+            pagination: {
+                el: ".principal-pagination",
+                clickable: true,
+            },
+            breakpoints: {
+                768: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 }
+            }
+        });
+
+        // Inicializa los Mini-Carruseles Internos (Las fotos de cada barrio)
+        var swiperInterno = new Swiper(".inner-swiper", {
+            nested: true, // Esto es clave para que los gestos táctiles no se confundan
+            pagination: {
+                el: ".inner-pagination",
+                clickable: true,
+            },
+            allowTouchMove: true
+        });
+    </script>
+</body>
+</html>
